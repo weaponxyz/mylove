@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart's Question for You</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&family=Courgette&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .starry-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+        
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30px 30px, #FFF5E1, #FFE4B5);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+        
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+        
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 25px;
+            max-width: 700px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            animation: fadeIn 2s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .title-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: #ffb8d9;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 184, 217, 0.7),
+                         0 0 30px rgba(255, 184, 217, 0.4);
+            line-height: 1.2;
+            letter-spacing: 2px;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 184, 217, 0.7),
+                              0 0 20px rgba(255, 184, 217, 0.4); }
+            100% { text-shadow: 0 0 20px rgba(255, 184, 217, 0.9),
+                               0 0 40px rgba(255, 184, 217, 0.6),
+                               0 0 60px rgba(255, 184, 217, 0.3); }
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2rem;
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+        
+        .heart-decoration.left {
+            left: -20px;
+            top: 50%;
+            animation-delay: 0.5s;
+        }
+        
+        .heart-decoration.right {
+            right: -20px;
+            top: 50%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        .message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ffe6f2;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .message p {
+            margin-bottom: 20px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .btn {
+            padding: 22px 50px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-yes:hover {
+            background: linear-gradient(135deg, #66BB6A, #388E3C);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-no {
+            background: linear-gradient(135deg, #f44336, #c62828);
+            color: white;
+            border: 2px solid rgba(244, 67, 54, 0.3);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .btn-no:hover {
+            background: linear-gradient(135deg, #ef5350, #d32f2f);
+        }
+        
+        .love-letter {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            line-height: 1.5;
+            text-align: left;
+            border: 1px solid #ffb8d9;
+            animation: letterPopUp 0.5s ease-out;
+        }
+        
+        @keyframes letterPopUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .love-letter h3 {
+            color: #d32f75;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+        }
+        
+        .close-letter {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #d32f75;
+        }
+        
+        .heart-balloon {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            z-index: 5;
+            cursor: pointer;
+            transition: transform 0.8s ease;
+            filter: drop-shadow(0 5px 15px rgba(255, 107, 157, 0.5));
+            z-index: 3;
+        }
+        
+        .heart-balloon:before,
+        .heart-balloon:after {
+            position: absolute;
+            content: "";
+            left: 40px;
+            top: 0;
+            width: 40px;
+            height: 64px;
+            background: var(--balloon-color);
+            border-radius: 40px 40px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .heart-balloon:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        .balloon-string {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(200,200,200,0.5));
+            top: 98px;
+            left: 39px;
+        }
+        
+        .balloon-light {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            top: 20px;
+            left: 25px;
+            filter: blur(3px);
+        }
+        
+        .success-container {
+            display: none;
+            margin-top: 40px;
+            animation: fadeInSuccess 1.5s ease-out;
+        }
+        
+        @keyframes fadeInSuccess {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .success-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ffb8d9;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 184, 217, 0.8);
+        }
+        
+        .success-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffe6f2;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff;
+        }
+        
+        .romantic-message {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        /* Fine Print Styles */
+        .fine-print-container {
+            margin-top: 50px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px dashed rgba(255, 184, 217, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1s ease-out 1.5s both;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fine-print-title {
+            font-family: 'Courgette', cursive;
+            font-size: 1.4rem;
+            color: #ffb8d9;
+            margin-bottom: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .fine-print-content {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            text-align: justify;
+            position: relative;
+            padding: 0 10px;
+        }
+        
+        .fine-print-heart {
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .fine-print-terms {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dotted rgba(255, 184, 217, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .term-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 184, 217, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #ffb8d9;
+        }
+        
+        .term-item i {
+            font-size: 0.9rem;
+        }
+        
+        .contract-stamp {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            transform: rotate(15deg);
+            color: #ff6b9d;
+            font-size: 2rem;
+            opacity: 0.7;
+            animation: stampIn 0.5s ease-out 2s both;
+        }
+        
+        @keyframes stampIn {
+            from { transform: rotate(15deg) scale(3); opacity: 0; }
+            to { transform: rotate(15deg) scale(1); opacity: 0.7; }
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .music-control i {
+            font-size: 1.8rem;
+            color: #ffb8d9;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .message {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 18px 35px;
+                font-size: 1.4rem;
+                min-width: 170px;
+            }
+            
+            .buttons {
+                gap: 25px;
+            }
+            
+            .moon {
+                width: 70px;
+                height: 70px;
+                top: 5%;
+                right: 5%;
+            }
+            
+            .fine-print-container {
+                padding: 20px 15px;
+                margin-top: 40px;
+            }
+            
+            .fine-print-title {
+                font-size: 1.2rem;
+            }
+            
+            .fine-print-content {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+                min-width: 150px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .container {
+                padding: 40px 25px;
+            }
+            
+            .fine-print-container {
+                padding: 15px 12px;
+                margin-top: 30px;
+            }
+            
+            .fine-print-title {
+                font-size: 1.1rem;
+            }
+            
+            .fine-print-content {
+                font-size: 0.75rem;
+            }
+            
+            .term-item {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Starry background -->
+    <div class="starry-background" id="starryBg"></div>
+    
+    <!-- Moon -->
+    <div class="moon"></div>
+    
+    <!-- Heart balloons -->
+    <div id="balloonsContainer"></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <div class="title-container">
+            <div class="heart-decoration left"><i class="fas fa-heart"></i></div>
+            <h1>Will You Be My Valentine?</h1>
+            <div class="heart-decoration right"><i class="fas fa-heart"></i></div>
+        </div>
+        
+        <div class="message">
+            <p>My dearest,</p>
+            <p>From the moment our paths crossed,</p>
+            <p>my heart knew it had found its home.</p>
+            <p>This Valentine's Day, I ask with all my love...</p>
+        </div>
+        
+        <div class="buttons" id="buttonsContainer">
+            <button class="btn btn-yes" id="yesBtn">
+                <i class="fas fa-heart"></i> Yes, Forever!
+            </button>
+            <button class="btn btn-no" id="noBtn">
+                <i class="fas fa-heart-broken"></i> I'm Not Sure
+            </button>
+        </div>
+        
+        <!-- Love letter (appears when hovering "I'm Not Sure") -->
+        <div class="love-letter" id="loveLetter">
+            <div class="close-letter" id="closeLetter">&times;</div>
+            <h3>My Dearest</h3>
+            <p>If you're unsure, let me whisper to your heart...</p>
+            <p>Every moment with you feels like a beautiful dream. Your smile is my sunrise, your laughter is my favorite melody. I promise to cherish you, to stand by you, and to love you more with each passing day.</p>
+            <p>Will you give me the honor of being your Valentine?</p>
+            <p style="text-align: right; margin-top: 15px;">With all my love,<br>Forever Yours</p>
+        </div>
+        
+        <!-- Fine Print Section -->
+        <div class="fine-print-container" id="finePrint">
+            <div class="contract-stamp">
+                <i class="fas fa-heart-circle-check"></i>
+            </div>
+            <div class="fine-print-title">
+                <i class="fas fa-file-contract"></i>
+                <span>Valentine's Agreement</span>
+                <i class="fas fa-file-contract"></i>
+            </div>
+            <div class="fine-print-content">
+                <span class="fine-print-heart">💖</span> 
+                <strong>Fine Print:</strong> By clicking either option above, you agree to be my Valentine. This agreement includes (but is not limited to) cuddles, quality time, and excessive smiling. Offer void if you pretend you didn't see this message. No take-backsies. All rights reserved. 
+                <span class="fine-print-heart">💖</span>
+            </div>
+            <div class="fine-print-terms">
+                <div class="term-item">
+                    <i class="fas fa-heart"></i>
+                    <span>Cuddles Included</span>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Quality Time</span>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-smile"></i>
+                    <span>Excessive Smiling</span>
+                </div>
+                <div class="term-item">
+                    <i class="fas fa-ban"></i>
+                    <span>No Take-backsies</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Success message (appears after "Yes" is clicked) -->
+        <div class="success-container" id="successContainer">
+            <div class="success-title">My Heart Soars!</div>
+            <div class="success-message">
+                <p>You've made me the happiest person in the world!</p>
+                <p>I can't wait to create beautiful memories with you.</p>
+                <p>This Valentine's Day will be just the beginning of our forever.</p>
+            </div>
+            
+            <!-- Updated Fine Print for Success -->
+            <div class="fine-print-container">
+                <div class="fine-print-title">
+                    <i class="fas fa-heart-circle-check"></i>
+                    <span>Agreement Activated!</span>
+                    <i class="fas fa-heart-circle-check"></i>
+                </div>
+                <div class="fine-print-content">
+                    <span class="fine-print-heart">💖</span> 
+                    <strong>Contract Sealed:</strong> You've officially agreed to be my Valentine! Per our agreement, you are now entitled to unlimited cuddles, premium quality time, and a lifetime supply of smiles. This contract is legally binding in the court of love. No returns, exchanges, or refunds. 
+                    <span class="fine-print-heart">💖</span>
+                </div>
+                <div class="fine-print-terms">
+                    <div class="term-item" style="background: rgba(76, 175, 80, 0.2);">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Agreement Accepted</span>
+                    </div>
+                    <div class="term-item" style="background: rgba(255, 184, 217, 0.2);">
+                        <i class="fas fa-infinity"></i>
+                        <span>Lifetime Validity</span>
+                    </div>
+                    <div class="term-item" style="background: rgba(255, 107, 157, 0.2);">
+                        <i class="fas fa-lock"></i>
+                        <span>Legally Binding</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fireworks container -->
+        <div class="fireworks" id="fireworksContainer"></div>
+    </div>
+    
+    <!-- Music control -->
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-music"></i>
+    </div>
+    
+    <!-- Hidden audio for romantic music -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-sunset-687.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Audio for button hover -->
+    <audio id="hoverSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-melodic-harp-notification-2310.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Audio for success -->
+    <audio id="successSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // DOM Elements
+        const balloonsContainer = document.getElementById('balloonsContainer');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const successContainer = document.getElementById('successContainer');
+        const loveLetter = document.getElementById('loveLetter');
+        const closeLetter = document.getElementById('closeLetter');
+        const starryBg = document.getElementById('starryBg');
+        const fireworksContainer = document.getElementById('fireworksContainer');
+        const musicControl = document.getElementById('musicControl');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const hoverSound = document.getElementById('hoverSound');
+        const successSound = document.getElementById('successSound');
+        const finePrint = document.getElementById('finePrint');
+        
+        let balloons = [];
+        let isMusicPlaying = false;
+        let clickCount = 0;
+        let isYesClicked = false;
+        
+        // Create starry background
+        function createStars() {
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                
+                // Random twinkle duration
+                const duration = Math.random() * 3 + 2;
+                star.style.setProperty('--duration', `${duration}s`);
+                
+                // Random twinkle delay
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starryBg.appendChild(star);
+            }
+        }
+        
+        // Create heart balloons
+        function createBalloons(count) {
+            const balloonColors = [
+                '#ff6b9d', '#ff477e', '#ff2e63', 
+                '#d32f75', '#ff8fa3', '#ffb8d9',
+                '#e91e63', '#ad1457', '#c2185b'
+            ];
+            
+            for (let i = 0; i < count; i++) {
+                createBalloon(i, balloonColors);
+            }
+        }
+        
+        function createBalloon(id, colors) {
+            const balloon = document.createElement('div');
+            balloon.classList.add('heart-balloon');
+            balloon.id = `balloon-${id}`;
+            
+            // Random starting position
+            const xPos = Math.random() * (window.innerWidth - 100);
+            const yPos = Math.random() * (window.innerHeight - 150);
+            
+            balloon.style.left = `${xPos}px`;
+            balloon.style.top = `${yPos}px`;
+            
+            // Random color
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.setProperty('--balloon-color', color);
+            
+            // Add balloon light reflection
+            const light = document.createElement('div');
+            light.classList.add('balloon-light');
+            balloon.appendChild(light);
+            
+            // Add balloon string
+            const string = document.createElement('div');
+            string.classList.add('balloon-string');
+            balloon.appendChild(string);
+            
+            // Add event listeners for interaction
+            balloon.addEventListener('mouseover', () => {
+                if (!isYesClicked) {
+                    moveBalloon(balloon);
+                    playHoverSound();
+                }
+            });
+            
+            balloon.addEventListener('click', () => {
+                if (!isYesClicked) {
+                    moveBalloon(balloon);
+                    playHoverSound();
+                }
+            });
+            
+            balloonsContainer.appendChild(balloon);
+            
+            // Store balloon data for animation
+            balloons.push({
+                element: balloon,
+                x: xPos,
+                y: yPos,
+                xSpeed: (Math.random() - 0.5) * 3,
+                ySpeed: (Math.random() - 0.5) * 3,
+                color: color
+            });
+            
+            return balloon;
+        }
+        
+        // Make balloon move away
+        function moveBalloon(balloon) {
+            const index = balloons.findIndex(b => b.element === balloon);
+            if (index === -1) return;
+            
+            // Set new random speed (more dramatic movement)
+            balloons[index].xSpeed = (Math.random() - 0.5) * 15;
+            balloons[index].ySpeed = (Math.random() - 0.5) * 15;
+            
+            // Update position immediately
+            updateBalloonPosition(index);
+        }
+        
+        // Animate balloons
+        function animateBalloons() {
+            for (let i = 0; i < balloons.length; i++) {
+                updateBalloonPosition(i);
+            }
+            requestAnimationFrame(animateBalloons);
+        }
+        
+        function updateBalloonPosition(index) {
+            const balloon = balloons[index];
+            
+            // Update position based on speed
+            balloon.x += balloon.xSpeed;
+            balloon.y += balloon.ySpeed;
+            
+            // Bounce off walls with slight damping
+            if (balloon.x <= 0 || balloon.x >= window.innerWidth - 80) {
+                balloon.xSpeed *= -0.9;
+                balloon.x = balloon.x <= 0 ? 1 : window.innerWidth - 81;
+            }
+            
+            if (balloon.y <= 0 || balloon.y >= window.innerHeight - 150) {
+                balloon.ySpeed *= -0.9;
+                balloon.y = balloon.y <= 0 ? 1 : window.innerHeight - 151;
+            }
+            
+            // Apply new position
+            balloon.element.style.left = `${balloon.x}px`;
+            balloon.element.style.top = `${balloon.y}px`;
+            
+            // Gradually slow down
+            balloon.xSpeed *= 0.98;
+            balloon.ySpeed *= 0.98;
+        }
+        
+        // Handle "No" button hover (now "I'm Not Sure")
+        noBtn.addEventListener('mouseover', function() {
+            if (isYesClicked) return;
+            
+            clickCount++;
+            
+            // Move the button to a random position
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            
+            // Play hover sound
+            playHoverSound();
+            
+            // Change button text after a few attempts
+            if (clickCount === 2) {
+                noBtn.innerHTML = '<i class="fas fa-question-circle"></i> Think About It';
+                // Update fine print to emphasize agreement
+                updateFinePrintForHesitation();
+            } else if (clickCount === 4) {
+                noBtn.innerHTML = '<i class="fas fa-heart"></i> Maybe...';
+                // Show love letter
+                showLoveLetter();
+            } else if (clickCount === 6) {
+                noBtn.innerHTML = '<i class="fas fa-star"></i> You Win!';
+                noBtn.classList.add('btn-yes');
+                noBtn.classList.remove('btn-no');
+                noBtn.style.position = 'static';
+                noBtn.disabled = true;
+                noBtn.style.opacity = '0.8';
+                noBtn.innerHTML = '<i class="fas fa-heart"></i> Yes, Of Course!';
+                noBtn.onclick = () => handleYesClick();
+            }
+        });
+        
+        // Update fine print when hesitating
+        function updateFinePrintForHesitation() {
+            const finePrintContent = finePrint.querySelector('.fine-print-content');
+            finePrintContent.innerHTML = `
+                <span class="fine-print-heart">💖</span> 
+                <strong>Reminder:</strong> By hovering over any option, you're already agreeing to be my Valentine! This legally binding agreement in the court of love includes unlimited cuddles, premium quality time, and mandatory smiling. Attempting to escape voids the escape, not the agreement. 
+                <span class="fine-print-heart">💖</span>
+            `;
+            
+            // Add a pulsing animation to draw attention
+            finePrint.style.animation = 'none';
+            setTimeout(() => {
+                finePrint.style.animation = 'slideUp 1s ease-out, pulseBorder 2s 3';
+                finePrint.style.border = '2px dashed #ff6b9d';
+            }, 10);
+        }
+        
+        // Add CSS for pulsing border
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulseBorder {
+                0% { border-color: rgba(255, 107, 157, 0.3); box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7); }
+                70% { border-color: rgba(255, 107, 157, 0.7); box-shadow: 0 0 0 10px rgba(255, 107, 157, 0); }
+                100% { border-color: rgba(255, 107, 157, 0.3); box-shadow: 0 0 0 0 rgba(255, 107, 157, 0); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Show love letter
+        function showLoveLetter() {
+            // Position the love letter near the button
+            const rect = noBtn.getBoundingClientRect();
+            loveLetter.style.left = `${rect.left - 320}px`;
+            loveLetter.style.top = `${rect.top}px`;
+            loveLetter.style.display = 'block';
+        }
+        
+        // Close love letter
+        closeLetter.addEventListener('click', function() {
+            loveLetter.style.display = 'none';
+        });
+        
+        // Handle "Yes" button click
+        function handleYesClick() {
+            if (isYesClicked) return;
+            
+            isYesClicked = true;
+            
+            // Play success sound
+            successSound.play();
+            
+            // Show success container
+            buttonsContainer.style.display = 'none';
+            finePrint.style.display = 'none';
+            successContainer.style.display = 'block';
+            
+            // Create fireworks
+            createFireworks();
+            
+            // Change background to romantic gradient
+            document.body.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #d32f75 100%)';
+            document.body.style.backgroundSize = '400% 400%';
+            
+            // Animate background
+            let gradientPos = 0;
+            const animateBackground = () => {
+                gradientPos = (gradientPos + 0.3) % 100;
+                document.body.style.backgroundPosition = `${gradientPos}% 50%`;
+                requestAnimationFrame(animateBackground);
+            };
+            animateBackground();
+            
+            // Create more balloons
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    createBalloon(balloons.length + i, ['#ff6b9d', '#4CAF50', '#66BB6A', '#ffb8d9']);
+                }, i * 200);
+            }
+            
+            // Create contract stamp effect
+            createContractStamp();
+        }
+        
+        // Create contract stamp animation
+        function createContractStamp() {
+            const stamp = document.createElement('div');
+            stamp.innerHTML = '<i class="fas fa-stamp"></i> CONTRACT SEALED';
+            stamp.style.position = 'fixed';
+            stamp.style.top = '50%';
+            stamp.style.left = '50%';
+            stamp.style.transform = 'translate(-50%, -50%) rotate(-10deg)';
+            stamp.style.fontSize = '4rem';
+            stamp.style.color = '#ff6b9d';
+            stamp.style.opacity = '0';
+            stamp.style.zIndex = '1000';
+            stamp.style.fontFamily = "'Courgette', cursive";
+            stamp.style.textShadow = '0 0 20px rgba(255, 107, 157, 0.8)';
+            stamp.style.pointerEvents = 'none';
+            
+            document.body.appendChild(stamp);
+            
+            // Animate stamp
+            let opacity = 0;
+            let scale = 3;
+            
+            const animateStamp = () => {
+                opacity += 0.05;
+                scale -= 0.1;
+                
+                stamp.style.opacity = opacity;
+                stamp.style.transform = `translate(-50%, -50%) rotate(-10deg) scale(${scale})`;
+                
+                if (opacity < 1) {
+                    requestAnimationFrame(animateStamp);
+                } else {
+                    // Fade out after a moment
+                    setTimeout(() => {
+                        let fadeOpacity = 1;
+                        const fadeOut = () => {
+                            fadeOpacity -= 0.02;
+                            stamp.style.opacity = fadeOpacity;
+                            
+                            if (fadeOpacity > 0) {
+                                requestAnimationFrame(fadeOut);
+                            } else {
+                                stamp.remove();
+                            }
+                        };
+                        fadeOut();
+                    }, 1000);
+                }
+            };
+            
+            animateStamp();
+        }
+        
+        // Add click event to Yes button
+        yesBtn.addEventListener('click', handleYesClick);
+        
+        // Create fireworks for celebration
+        function createFireworks() {
+            const colors = ['#ff6b9d', '#4CAF50', '#66BB6A', '#ffb8d9', '#FFD700', '#00FFFF'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFirework(colors);
+                }, i * 100);
+            }
+        }
+        
+        function createFirework(colors) {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.backgroundColor = color;
+            firework.style.boxShadow = `0 0 10px ${color}`;
+            
+            // Random position
+            firework.style.left = `${Math.random() * 100}vw`;
+            firework.style.top = `${Math.random() * 100}vh`;
+            
+            fireworksContainer.appendChild(firework);
+            
+            // Animate firework
+            let size = 4;
+            let opacity = 1;
+            let expansion = 0;
+            
+            const animateFirework = () => {
+                size += 1;
+                expansion += 2;
+                opacity -= 0.02;
+                
+                firework.style.width = `${size}px`;
+                firework.style.height = `${size}px`;
+                firework.style.opacity = opacity;
+                firework.style.boxShadow = `0 0 ${expansion}px ${color}`;
+                
+                if (opacity > 0) {
+                    requestAnimationFrame(animateFirework);
+                } else {
+                    firework.remove();
+                }
+            };
+            
+            animateFirework();
+        }
+        
+        // Music control
+        musicControl.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicControl.innerHTML = '<i class="fas fa-music-slash"></i>';
+            } else {
+                backgroundMusic.play().catch(e => {
+                    console.log("Autoplay prevented. Click the music button to play.");
+                });
+                musicControl.innerHTML = '<i class="fas fa-music"></i>';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+        
+        // Play hover sound
+        function playHoverSound() {
+            hoverSound.currentTime = 0;
+            hoverSound.play().catch(e => console.log("Sound play prevented"));
+        }
+        
+        // Initialize the page
+        window.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            createBalloons(10);
+            animateBalloons();
+            
+            // Try to autoplay music with user interaction
+            document.addEventListener('click', function initMusic() {
+                if (!isMusicPlaying) {
+                    backgroundMusic.play().then(() => {
+                        isMusicPlaying = true;
+                        musicControl.innerHTML = '<i class="fas fa-music"></i>';
+                    }).catch(e => {
+                        console.log("Autoplay prevented. Click the music button to play.");
+                    });
+                    document.removeEventListener('click', initMusic);
+                }
+            });
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Reposition the "No" button if it's fixed
+            if (noBtn.style.position === 'fixed' && !noBtn.disabled) {
+                const rect = noBtn.getBoundingClientRect();
+                if (rect.left + rect.width > window.innerWidth || rect.top + rect.height > window.innerHeight) {
+                    noBtn.style.left = '50%';
+                    noBtn.style.top = '60%';
+                    noBtn.style.transform = 'translate(-50%, -50%)';
+                }
+            }
+            
+            // Reposition love letter if visible
+            if (loveLetter.style.display === 'block') {
+                const rect = noBtn.getBoundingClientRect();
+                loveLetter.style.left = `${rect.left - 320}px`;
+                loveLetter.style.top = `${rect.top}px`;
+            }
+        });
+    </script>
+</body>
+</html>
